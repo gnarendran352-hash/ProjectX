@@ -1,3 +1,27 @@
+/* Skip Links */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--primary-color);
+  color: var(--light-color);
+  padding: 8px 16px;
+  z-index: 9999;
+  transition: top 0.3s ease;
+}
+
+.skip-link:hover,
+.skip-link:focus {
+  top: 0;
+}
+
+.skip-link.nav-skip {
+  top: -50px;
+  left: auto;
+  right: 0;
+  background: var(--gray-600);
+}
+
 /* Global Styles */
 * {
     margin: 0;
@@ -1105,6 +1129,49 @@ body.dark-mode {
   box-shadow: var(--shadow);
 }
 
+/* Statistics Section */
+.statistics {
+  background: linear-gradient(135deg, var(--primary-color) 0%, #2c3e8f 100%);
+  color: var(--light-color);
+  padding: 80px 0;
+}
+
+.statistics .section-title h2 {
+  color: var(--light-color);
+}
+
+.statistics .section-title h2::after {
+  background-color: var(--light-color);
+}
+
+.statistics-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: center;
+  padding: 30px 5%;
+}
+
+.statistic-item {
+  text-align: center;
+  padding: 20px;
+  width: 200px;
+}
+
+.statistic-item i {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.statistic-item h3 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.statistic-item p {
+  font-size: 1.1rem;
+}
+
 /* Scroll Progress Indicator */
 .progress-container {
   position: fixed;
@@ -1369,6 +1436,96 @@ footer {
     border-radius: var(--radius);
 }
 
+/* Cookie Consent Banner */
+.cookie-consent {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--primary-color);
+  color: var(--light-color);
+  padding: 15px 20px;
+  z-index: 1000;
+  box-shadow: 0 -5px 10px rgba(0, 0, 0, 0.1);
+}
+
+.cookie-consent-content {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.cookie-consent p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.cookie-consent a.cookie-link {
+  color: var(--light-color);
+  text-decoration: underline;
+  margin-left: 10px;
+}
+
+.cookie-accept-btn {
+  background: var(--light-color);
+  color: var(--primary-color);
+  border: none;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cookie-accept-btn:hover {
+  background: #e0e0e0;
+}
+
+/* Footer Bottom */
+/* Print Styles */
+@media print {
+  * {
+    background: transparent !important;
+    color: black !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  
+  a,
+  a:visited {
+    text-decoration: underline;
+  }
+  
+  a[href::after] {
+    content: " (" attr(href) ")";
+  }
+  
+  img {
+    max-width: 100%;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+  
+  .header,
+  .navbar,
+  .dark-mode-toggle,
+  .cookie-consent,
+  .skip-link {
+    display: none !important;
+  }
+  
+  body {
+    zoom: 0.8;
+  }
+}
+
+/* Footer Bottom */
 .footer-bottom {
     border-top: 1px solid var(--gray-700);
     padding-top: 20px;
@@ -1528,6 +1685,72 @@ footer {
 .testimonial-author p {
     color: var(--gray-600);
     font-size: 0.9rem;
+}
+
+/* FAQ Section */
+.faq {
+  padding: 80px 0;
+  background-color: var(--light-color);
+}
+
+.faq .section-title h2 {
+  color: var(--dark-color);
+}
+
+.faq .section-title h2::after {
+  background-color: var(--dark-color);
+}
+
+.faq-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.faq-item:hover {
+  border-color: #d1d5db;
+}
+
+.faq-question {
+  padding: 24px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faq-question h3 {
+  color: var(--gray-800);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.faq-toggle {
+  color: var(--primary-color);
+  font-size: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.faq-item:hover .faq-toggle {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  padding: 0 24px 24px;
+}
+
+.faq-answer p {
+  color: var(--gray-600);
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 /* Contact Items */

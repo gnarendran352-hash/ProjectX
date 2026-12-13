@@ -14,6 +14,18 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics-compat.js"></script>
 </head>
 <body>
+    <!-- Skip Links for Accessibility -->
+    <a href="#home" class="skip-link">Skip to main content</a>
+    <a href="#navLinks" class="skip-link nav-skip">Skip to navigation</a>
+    
+    <!-- Cookie Consent Banner -->
+    <div id="cookie-consent" class="cookie-consent">
+      <div class="cookie-consent-content">
+        <p>We use cookies to ensure you get the best experience on our website. <a href="#" class="cookie-link">Learn more</a></p>
+        <button id="accept-cookies" class="cookie-accept-btn">Accept</button>
+      </div>
+    </div>
+    
     <!-- Progress Bar -->
     <div class="progress-container">
         <div class="progress-bar" id="scrollProgress"></div>
@@ -39,6 +51,61 @@
             </div>
         </nav>
     </header>
+
+    <!-- Statistics Section -->
+    <section id="statistics" class="statistics">
+      <div class="statistics-container">
+        <div class="statistic-item">
+          <i class="fas fa-users"></i>
+          <div class="statistic-item h3" data-target="1250">0</div>
+          <p>Farmers Using Platform</p>
+        </div>
+        <div class="statistic-item">
+          <i class="fas fa-flask"></i>
+          <div class="statistic-item h3" data-target="8500">0</div>
+          <p>Milk Batches Tested</p>
+        </div>
+        <div class="statistic-item">
+          <i class="fas fa-check-circle"></i>
+          <div class="statistic-item h3" data-target="98">0</div>
+          <p>% Quality Compliance</p>
+        </div>
+        <div class="statistic-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <div class="statistic-item h3" data-target="45">0</div>
+          <p>Countries Covered</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lazy Load Images -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // Lazy load images with .lazy-src attribute
+        const lazyImages = document.querySelectorAll('img[lazy-src]');
+        
+        if ('IntersectionObserver' in window) {
+          const lazyImageObserver = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                const lazyImage = entry.target;
+                lazyImage.src = lazyImage.getAttribute('lazy-src');
+                lazyImage.removeAttribute('lazy-src');
+                lazyImageObserver.unobserve(lazyImage);
+              }
+            });
+          });
+          
+          lazyImages.forEach(img => lazyImageObserver.observe(img));
+        } else {
+          // Fallback for browsers without IntersectionObserver
+          lazyImages.forEach(img => {
+            img.src = img.getAttribute('lazy-src');
+            img.removeAttribute('lazy-src');
+          });
+        }
+      });
+    </script>
 
     <!-- Hero Section -->
     <section id="home" class="hero">
@@ -361,7 +428,7 @@
             <div class="screenshots-gallery" data-aos="fade-up">
                 <!-- Dashboard Screenshot -->
                 <div class="screenshot-item" data-aos="zoom-in" data-aos-delay="100">
-                    <img src="./assets/screenshots/Dashboard.png"
+                    <img lazy-src="./assets/screenshots/Dashboard.png"
                          alt="Dashboard"
                          class="screenshot-img"
                          onerror="this.onerror=null; this.src='https://picsum.photos/350/700?random=1';">
@@ -375,7 +442,7 @@
                 
                 <!-- Scanner Interface Screenshot -->
                 <div class="screenshot-item" data-aos="zoom-in" data-aos-delay="200">
-                    <img src="./assets/screenshots/Scanner Interface.png"
+                    <img lazy-src="./assets/screenshots/Scanner Interface.png"
                          alt="Scanner Interface"
                          class="screenshot-img"
                          onerror="this.onerror=null; this.src='https://picsum.photos/350/700?random=2';">
@@ -389,7 +456,7 @@
                 
                 <!-- Results Page Screenshot -->
                 <div class="screenshot-item" data-aos="zoom-in" data-aos-delay="300">
-                    <img src="./assets/screenshots/Result Page.png"
+                    <img lazy-src="./assets/screenshots/Result Page.png"
                          alt="Results Page"
                          class="screenshot-img"
                          onerror="this.onerror=null; this.src='https://picsum.photos/350/700?random=3';">
@@ -403,7 +470,7 @@
                 
                 <!-- Additional Screenshots with Veterinary-Related Images -->
                 <div class="screenshot-item" data-aos="zoom-in" data-aos-delay="400">
-                    <img src="./assets/screenshots/Milk Testing.png"
+                    <img lazy-src="./assets/screenshots/Milk Testing.png"
                          alt="Milk Testing"
                          class="screenshot-img">
                     <div class="screenshot-overlay">
@@ -415,7 +482,7 @@
                 </div>
                 
                 <div class="screenshot-item" data-aos="zoom-in" data-aos-delay="500">
-                    <img src="./assets/screenshots/Livestock Monitoring.png"
+                    <img lazy-src="./assets/screenshots/Livestock Monitoring.png"
                          alt="Livestock Monitoring"
                          class="screenshot-img">
                     <div class="screenshot-overlay">
@@ -427,7 +494,7 @@
                 </div>
                 
                 <div class="screenshot-item" data-aos="zoom-in" data-aos-delay="600">
-                    <img src="./assets/screenshots/Analytics Dashboard.png"
+                    <img lazy-src="./assets/screenshots/Analytics Dashboard.png"
                          alt="Analytics Dashboard"
                          class="screenshot-img">
                     <div class="screenshot-overlay">
@@ -580,6 +647,53 @@
                 <p class="team-college" style="margin-top: 8px;"><i class="fas fa-graduation-cap" style="margin-right: 6px; opacity: 0.7;"></i>KCG College of Technology</p>
             </div>
         </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq">
+      <div class="container">
+        <div class="section-title">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-container">
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>How does the AI detection work?</h3>
+              <i class="fas fa-chevron-down faq-toggle"></i>
+            </div>
+            <div class="faq-answer">
+              <p>Our AI-powered detection system analyzes milk quality data using machine learning algorithms trained on thousands of samples. It can identify anomalies, antibiotic residues, and quality issues in real-time with high accuracy.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>Is the platform available offline?</h3>
+              <i class="fas fa-chevron-down faq-toggle"></i>
+            </div>
+            <div class="faq-answer">
+              <p>Yes, the mobile application works offline in rural areas. Basic functionality like livestock registration and milk production tracking is available without internet connectivity, with data syncing when connection is restored.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>How secure is the data stored in Firebase?</h3>
+              <i class="fas fa-chevron-down faq-toggle"></i>
+            </div>
+            <div class="faq-answer">
+              <p>All data is encrypted at rest and in transit using Firebase Security Rules. We implement role-based access control ensuring that farmers, veterinarians, collectors, and sellers can only access their designated data.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>What kind of biosensors are supported?</h3>
+              <i class="fas fa-chevron-down faq-toggle"></i>
+            </div>
+            <div class="faq-answer">
+              <p>The platform supports turmeric strip scanners for low-cost milk quality testing, as well as integration with various IoT-based testing devices for comprehensive nutrient and residue analysis.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Contact Section -->

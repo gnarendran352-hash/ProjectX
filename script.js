@@ -214,6 +214,22 @@ if (counters.length && counters[0].closest('.statistics')) {
     observer.observe(counters[0].closest('.statistics'));
 }
 
+// Cookie Consent Banner
+const cookieConsent = document.getElementById('cookie-consent');
+const acceptCookies = document.getElementById('accept-cookies');
+
+if (cookieConsent && acceptCookies) {
+  // Check if user has already accepted
+  if (localStorage.getItem('cookieAccepted') !== 'true') {
+    cookieConsent.style.display = 'block';
+  }
+
+  acceptCookies.addEventListener('click', function() {
+    localStorage.setItem('cookieAccepted', 'true');
+    cookieConsent.style.display = 'none';
+  });
+}
+
 // Dark mode toggle
 const darkModeToggle = document.createElement('div');
 darkModeToggle.className = 'dark-mode-toggle';
@@ -237,6 +253,29 @@ if (localStorage.getItem('darkMode') === 'enabled') {
   document.body.classList.add('dark-mode');
   darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
 }
+
+// FAQ Toggle Functionality
+const faqQuestions = document.querySelectorAll('.faq-question');
+
+faqQuestions.forEach(question => {
+    question.addEventListener('click', function() {
+        const faqItem = this.parentElement;
+        const faqAnswer = this.nextElementSibling;
+        const isOpen = faqItem.classList.contains('open');
+        
+        // Close all open FAQ items
+        document.querySelectorAll('.faq-item.open').forEach(openItem => {
+            openItem.classList.remove('open');
+            openItem.querySelector('.faq-answer').style.maxHeight = null;
+        });
+        
+        // Toggle current FAQ item
+        if (!isOpen) {
+            faqItem.classList.add('open');
+            faqAnswer.style.maxHeight = faqAnswer.scrollHeight + 'px';
+        }
+    });
+});
 
 // Scroll progress indicator
 window.onscroll = function() {
