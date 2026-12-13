@@ -214,6 +214,31 @@ if (counters.length && counters[0].closest('.statistics')) {
     observer.observe(counters[0].closest('.statistics'));
 }
 
+// Testimonial Slider
+let slideIndex = 0;
+const testimonialCards = document.querySelectorAll('.testimonial-card');
+
+function showSlides() {
+    if (!testimonialCards.length) return;
+    
+    for (let i = 0; i < testimonialCards.length; i++) {
+        testimonialCards[i].style.display = "none";
+    }
+    
+    slideIndex++;
+    if (slideIndex > testimonialCards.length) {
+        slideIndex = 1;
+    }
+    
+    testimonialCards[slideIndex - 1].style.display = "block";
+    setTimeout(showSlides, 6000); // Change slide every 6 seconds
+}
+
+// Initialize testimonial slider if present
+if (testimonialCards.length) {
+    showSlides();
+}
+
 // Cookie Consent Banner
 const cookieConsent = document.getElementById('cookie-consent');
 const acceptCookies = document.getElementById('accept-cookies');
