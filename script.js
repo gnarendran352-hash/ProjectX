@@ -239,6 +239,30 @@ if (testimonialCards.length) {
     showSlides();
 }
 
+// Mobile Menu Toggle
+const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+const navLinks = document.getElementById('navLinks');
+
+if (mobileMenuToggle && navLinks) {
+    mobileMenuToggle.addEventListener('click', function() {
+        navLinks.classList.toggle('active');
+        const isActive = navLinks.classList.contains('active');
+        mobileMenuToggle.classList.toggle('active', isActive);
+        
+        // Animate the spans
+        const spans = mobileMenuToggle.querySelectorAll('span');
+        if (isActive) {
+            spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+            spans[1].style.opacity = '0';
+            spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
+        } else {
+            spans[0].style.transform = 'none';
+            spans[1].style.opacity = '1';
+            spans[2].style.transform = 'none';
+        }
+    });
+}
+
 // Cookie Consent Banner
 const cookieConsent = document.getElementById('cookie-consent');
 const acceptCookies = document.getElementById('accept-cookies');
