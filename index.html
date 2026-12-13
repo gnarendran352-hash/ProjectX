@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABC Veterinary AI Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://img.icons8.com/color/48/000000/veterinary.png">
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics-compat.js"></script>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="scrollProgress"></div>
+    </div>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>ABCVet</h1>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#architecture">Architecture</a></li>
+                    <li><a href="#roles">User Roles</a></li>
+                    <li><a href="#ai-features">AI Features</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#team">Team</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#app-download" class="download-btn-nav">Download App</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>ABC Veterinary AI Platform</h1>
+            <h2>Smart Livestock Monitoring & Safe Milk Assurance</h2>
+            <p>An advanced AI-powered livestock compliance and traceability system designed to ensure food safety, prevent antibiotic misuse, and enable transparent farm-to-market monitoring for the dairy industry.</p>
+            
+            <div class="hero-benefits">
+                <div class="benefit-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>AI-Powered Detection</span>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Real-time Monitoring</span>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>End-to-end Traceability</span>
+                </div>
+            </div>
+            
+            <div class="hero-buttons">
+                <a href="#app-download" class="btn primary-btn animate-button"><i class="fas fa-download"></i> Download Mobile App</a>
+                <a href="https://abc-app-1a48d.web.app" target="_blank" class="btn secondary-btn animate-button"><i class="fas fa-external-link-alt"></i> Open Web Dashboard</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="./assets/images/ABC Veterinary AI Platform.png" alt="ABC Vet AI Platform - Livestock Monitoring">
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>About the System</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text" data-aos="fade-right">
+                    <p>ABC (Antibiotic Check) is a complete livestock monitoring and food safety platform that integrates Artificial Intelligence, IoT-based testing, and digital traceability.</p>
+                    <p>The system helps farmers, veterinarians, collectors, and sellers ensure that livestock products meet regulatory safety standards and are free from harmful antibiotic residues.</p>
+                    <p>It combines a mobile application and a web-based compliance dashboard to provide real-time monitoring, predictive analytics, and fraud detection across the supply chain.</p>
+                </div>
+                <div class="about-image" data-aos="fade-left">
+                    <img src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Veterinarian working with livestock" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="architecture" class="architecture">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>System Architecture</h2>
+            </div>
+            <div class="architecture-content">
+                <div class="architecture-image" data-aos="fade-right">
+                    <img src="./assets/images/System Architecture.png" alt="System Architecture Dashboard" loading="lazy">
+                </div>
+                <div class="architecture-text" data-aos="fade-left">
+                    <p>The platform follows a 3-layer architecture:</p>
+                    <ul>
+                        <li><strong>Presentation Layer</strong> – Mobile App (Flutter) & Web Dashboard</li>
+                        <li><strong>Business Logic Layer</strong> – Services, AI models, compliance logic</li>
+                        <li><strong>Data Layer</strong> – Firebase Firestore and Cloud Functions</li>
+                    </ul>
+                    <p>The system supports real-time synchronization, offline operation, and scalable cloud-based deployment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Roles Section -->
+    <section id="roles" class="roles">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>User Roles</h2>
+                <p>The system supports four key stakeholders</p>
+            </div>
+            <div class="roles-container">
+                <div class="clean-card">
+                    <div class="card-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Farmer</h3>
+                    <ul style="list-style: none; padding: 0; margin-top: 16px; text-align: left;">
+                        <li style="margin-bottom: 8px; padding-left: 18px; position: relative;">
+                            <span style="position: absolute; left: 0; color: #374151;">•</span>
+                            Manage livestock records
+                        </li>
+                        <li style="margin-bottom: 8px; padding-left: 18px; position: relative;">
+                            <span style="position: absolute; left: 0; color: #374151;">•</span>
+                            Track treatments and health
+                        </li>
+                        <li style="padding-left: 18px; position: relative;">
+                            <span style="position: absolute; left: 0; color: #374151;">•</span>
+                            Receive alerts and guidelines
+                        </li>
+                    </ul>
+                </div>
+                <div class="clean-card">
+                    <div class="card-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Veterinarian</h3>
+                    <ul style="list-style: none; padding: 0; margin-top: 16px; text-align: left;">
+                        <li style="margin-bottom: 8px; padding-left: 18px; position: relative;">
+                            <span style="position: absolute; left: 0; color: #374151;">•</span>
+                            Issue digital prescriptions
+                        </li>
+                        <li style="margin-bottom: 8px; padding-left: 18px; position: relative;">
+                            <span style="position: absolute; left: 0; color: #374151;">•</span>
+                            Monitor animal health
+                        </li>
+                        <li style="padding-left: 18px; position: relative;">
+                            <span style="position: absolute; left: 0; color: #374151;">•</span>
+                            Verify compliance
+                        </li>
+                    </ul>
+                </div>
+                <div class="clean-card">
+                    <div class="card-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Collector</h3>
+                    <ul style="list-style: none; padding: 0; margin-top: 16px; text-align: left;">
+                        <li style="margin-bottom: 8px; padding-left: 18px; position: relative;">
+                            <span style="position: absolute; left: 0; color: #374151;">•</span>
+                            Scan animal QR codes
+                        </li>
+                        <li style="margin-bottom: 8px; padding-left: 18px; position: relative;">
+                            <span style="position: absolute; left: 0; color: #374151;">•</span>
+                            Create batch collections
+                        </li>
+                        <li style="padding-left: 18px; position: relative;">
+                            <span style="position: absolute; left: 0; color: #374151;">•</span>
+                            Perform milk safety testing
+                        </li>
+                    </ul>
+                </div>
+                <div class="clean-card">
+                    <div class="card-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3>Seller</h3>
+                    <ul style="list-style: none; padding: 0; margin-top: 16px; text-align: left;">
+                        <li style="margin-bottom: 8px; padding-left: 18px; position: relative;">
+                            <span style="position: absolute; left: 0; color: #374151;">•</span>
+                            Verify product authenticity
+                        </li>
+                        <li style="margin-bottom: 8px; padding-left: 18px; position: relative;">
+                            <span style="position: absolute; left: 0; color: #374151;">•</span>
+                            View supply chain timeline
+                        </li>
+                        <li style="padding-left: 18px; position: relative;">
+                            <span style="position: absolute; left: 0; color: #374151;">•</span>
+                            Make AI-based decisions using Trust Score
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="section-title">
+            <h2>Key Features</h2>
+        </div>
+        <div class="features-container">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>AI Risk Detection</h3>
+                <p>Advanced algorithms to identify potential health issues in livestock and milk quality problems.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-vial"></i>
+                </div>
+                <h3>Turmeric Strip Scanner</h3>
+                <p>AI-powered color detection for low-cost biosensor testing of milk quality and safety.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <h3>Batch Collection System</h3>
+                <p>Efficiently manage and track milk collection from multiple sources with detailed records.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-qrcode"></i>
+                </div>
+                <h3>QR Code Verification</h3>
+                <p>Instant verification and tracking of products through the entire supply chain.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-link"></i>
+                </div>
+                <h3>Blockchain Traceability</h3>
+                <p>Secure, immutable records ensuring transparency and trust throughout the supply chain.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-language"></i>
+                </div>
+                <h3>Multi-language Support</h3>
+                <p>Accessible to users across different regions with localized language options.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="section-title">
+            <h2>How It Works</h2>
+        </div>
+        <div class="how-it-works-container" style="display: flex; align-items: center; justify-content: center; gap: 20px; max-width: 1000px; margin: 0 auto; flex-wrap: wrap;">
+            <div style="text-align: center; flex: 1; min-width: 120px;">
+                <div class="workflow-circle">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3 style="font-size: 1.3rem; margin-bottom: 8px;">Farmer</h3>
+                <p style="color: #6b7280; font-size: 0.95rem; line-height: 1.5;">Registers livestock and initial milk production</p>
+            </div>
+            <div style="color: #000000; font-size: 1.5rem;">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+            <div style="text-align: center; flex: 1; min-width: 120px;">
+                <div class="workflow-circle">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3 style="font-size: 1.3rem; margin-bottom: 8px;">Collector</h3>
+                <p style="color: #6b7280; font-size: 0.95rem; line-height: 1.5;">Gathers milk and performs initial quality tests</p>
+            </div>
+            <div style="color: #000000; font-size: 1.5rem;">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+            <div style="text-align: center; flex: 1; min-width: 120px;">
+                <div class="workflow-circle">
+                    <i class="fas fa-cubes"></i>
+                </div>
+                <h3 style="font-size: 1.3rem; margin-bottom: 8px;">Batch</h3>
+                <p style="color: #6b7280; font-size: 0.95rem; line-height: 1.5;">Milk is organized into trackable batches</p>
+            </div>
+            <div style="color: #000000; font-size: 1.5rem;">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+            <div style="text-align: center; flex: 1; min-width: 120px;">
+                <div class="workflow-circle">
+                    <i class="fas fa-flask"></i>
+                </div>
+                <h3 style="font-size: 1.3rem; margin-bottom: 8px;">Testing</h3>
+                <p style="color: #6b7280; font-size: 0.95rem; line-height: 1.5;">AI analysis and biosensor verification</p>
+            </div>
+            <div style="color: #000000; font-size: 1.5rem;">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+            <div style="text-align: center; flex: 1; min-width: 120px;">
+                <div class="workflow-circle">
+                    <i class="fas fa-store"></i>
+                </div>
+                <h3 style="font-size: 1.3rem; margin-bottom: 8px;">Seller</h3>
+                <p style="color: #6b7280; font-size: 0.95rem; line-height: 1.5;">Verified products reach market with QR codes</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Innovation Section -->
+    <section id="innovation" class="innovation">
+        <div class="section-title">
+            <h2>Our Innovations</h2>
+        </div>
+        <div class="innovation-container">
+            <div class="innovation-card">
+                <div class="innovation-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>AI-powered Decision System</h3>
+                <p>Advanced machine learning algorithms that analyze data in real-time to detect anomalies and ensure milk quality.</p>
+            </div>
+            <div class="innovation-card">
+                <div class="innovation-icon">
+                    <i class="fas fa-microscope"></i>
+                </div>
+                <h3>Low-cost Biosensor</h3>
+                <p>Turmeric strip technology provides affordable testing solutions accessible to farmers in rural areas.</p>
+            </div>
+            <div class="innovation-card">
+                <div class="innovation-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Smart Trust Score</h3>
+                <p>Comprehensive rating system that evaluates milk quality and safety across multiple parameters.</p>
+            </div>
+            <div class="innovation-card">
+                <div class="innovation-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Real-time Fraud Detection</h3>
+                <p>Instant identification of adulteration and quality issues to protect consumers and maintain supply chain integrity.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots Gallery Section -->
+    <section id="screenshots" class="screenshots">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>App Screenshots</h2>
+                <p>Experience the ABC Veterinary AI Platform interface</p>
+            </div>
+            
+            <div class="screenshots-gallery" data-aos="fade-up">
+                <!-- Dashboard Screenshot -->
+                <div class="screenshot-item" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="./assets/screenshots/Dashboard.png"
+                         alt="Dashboard"
+                         class="screenshot-img"
+                         onerror="this.onerror=null; this.src='https://picsum.photos/350/700?random=1';">
+                    <div class="screenshot-overlay">
+                        <div class="screenshot-info">
+                            <h4>Dashboard</h4>
+                            <span class="view-btn"><i class="fas fa-search-plus"></i> View</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Scanner Interface Screenshot -->
+                <div class="screenshot-item" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="./assets/screenshots/Scanner Interface.png"
+                         alt="Scanner Interface"
+                         class="screenshot-img"
+                         onerror="this.onerror=null; this.src='https://picsum.photos/350/700?random=2';">
+                    <div class="screenshot-overlay">
+                        <div class="screenshot-info">
+                            <h4>Scanner Interface</h4>
+                            <span class="view-btn"><i class="fas fa-search-plus"></i> View</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Results Page Screenshot -->
+                <div class="screenshot-item" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="./assets/screenshots/Result Page.png"
+                         alt="Results Page"
+                         class="screenshot-img"
+                         onerror="this.onerror=null; this.src='https://picsum.photos/350/700?random=3';">
+                    <div class="screenshot-overlay">
+                        <div class="screenshot-info">
+                            <h4>Results Page</h4>
+                            <span class="view-btn"><i class="fas fa-search-plus"></i> View</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Additional Screenshots with Veterinary-Related Images -->
+                <div class="screenshot-item" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="./assets/screenshots/Milk Testing.png"
+                         alt="Milk Testing"
+                         class="screenshot-img">
+                    <div class="screenshot-overlay">
+                        <div class="screenshot-info">
+                            <h4>Milk Testing</h4>
+                            <span class="view-btn"><i class="fas fa-search-plus"></i> View</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="screenshot-item" data-aos="zoom-in" data-aos-delay="500">
+                    <img src="./assets/screenshots/Livestock Monitoring.png"
+                         alt="Livestock Monitoring"
+                         class="screenshot-img">
+                    <div class="screenshot-overlay">
+                        <div class="screenshot-info">
+                            <h4>Livestock Monitoring</h4>
+                            <span class="view-btn"><i class="fas fa-search-plus"></i> View</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="screenshot-item" data-aos="zoom-in" data-aos-delay="600">
+                    <img src="./assets/screenshots/Analytics Dashboard.png"
+                         alt="Analytics Dashboard"
+                         class="screenshot-img">
+                    <div class="screenshot-overlay">
+                        <div class="screenshot-info">
+                            <h4>Analytics Dashboard</h4>
+                            <span class="view-btn"><i class="fas fa-search-plus"></i> View</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Screenshot Modal -->
+        <div id="screenshotModal" class="screenshot-modal">
+            <span class="close-modal">&times;</span>
+            <img class="modal-content" id="modalImg">
+            <div id="modalCaption"></div>
+            <a id="prevImg" class="modal-nav prev"><i class="fas fa-chevron-left"></i></a>
+            <a id="nextImg" class="modal-nav next"><i class="fas fa-chevron-right"></i></a>
+        </div>
+    </section>
+
+    <!-- App Download Section -->
+    <section id="app-download" class="app-download">
+        <div class="container">
+            <div class="download-wrapper" data-aos="fade-up">
+                <div class="download-content">
+                    <div class="section-title">
+                        <h2>Get the App</h2>
+                    </div>
+                    <p class="download-description">
+                        Experience the future of livestock management and milk safety. Download our app today and join the revolution in AgriTech.
+                    </p>
+                    <div class="app-features">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Works offline in rural areas</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Real-time milk quality testing</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>QR code verification</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Multilingual support</span>
+                        </div>
+                    </div>
+                    <div class="download-buttons">
+                        <a href="https://drive.google.com/uc?export=download&id=1DQaWp4kZXNUJe8t6zATIZfnNy_b6Nr95" class="btn primary-btn" download="ABC-Vet-AI-App.apk" type="application/vnd.android.package-archive"><i class="fas fa-download"></i> Download APK</a>
+                        <a href="https://abc-app-1a48d.web.app" target="_blank" class="btn secondary-btn"><i class="fas fa-globe"></i> Open Web App</a>
+                    </div>
+                </div>
+                <div class="download-image">
+                    <div class="device-mockup">
+                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Mobile App Dashboard">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages Section -->
+    <section id="advantages" class="advantages">
+        <div class="section-title">
+            <h2>Why Choose Us</h2>
+        </div>
+        <div class="advantages-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto;">
+            <div class="clean-card">
+                <div class="card-icon">
+                    <i class="fas fa-coins"></i>
+                </div>
+                <h3>Low Cost Solution</h3>
+                <p>Affordable technology accessible to farmers of all scales, reducing entry barriers.</p>
+            </div>
+            <div class="clean-card">
+                <div class="card-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <h3>Rural Friendly</h3>
+                <p>Designed to work in areas with limited connectivity and resources.</p>
+            </div>
+            <div class="clean-card">
+                <div class="card-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>AI-powered</h3>
+                <p>Cutting-edge artificial intelligence for accurate and reliable results.</p>
+            </div>
+            <div class="clean-card">
+                <div class="card-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h3>Improves Food Safety</h3>
+                <p>Ensures milk products meet quality standards and are safe for consumption.</p>
+            </div>
+            <div class="clean-card">
+                <div class="card-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h3>Transparent Supply Chain</h3>
+                <p>End-to-end visibility from farm to consumer builds trust and accountability.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="team">
+        <div class="section-title">
+            <h2>About the Team</h2>
+        </div>
+        <div class="team-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto;">
+            <div class="clean-card">
+                <div class="team-avatar">S</div>
+                <h3>Suba Shree</h3>
+                <p class="team-info">AI & Data Science</p>
+                <p class="team-college" style="margin-top: 8px;"><i class="fas fa-graduation-cap" style="margin-right: 6px; opacity: 0.7;"></i>KCG College of Technology</p>
+            </div>
+            <div class="clean-card">
+                <div class="team-avatar">K</div>
+                <h3>Kavishri</h3>
+                <p class="team-info">AI & Data Science</p>
+                <p class="team-college" style="margin-top: 8px;"><i class="fas fa-graduation-cap" style="margin-right: 6px; opacity: 0.7;"></i>KCG College of Technology</p>
+            </div>
+            <div class="clean-card">
+                <div class="team-avatar">K</div>
+                <h3>Karthika</h3>
+                <p class="team-info">AI & Data Science</p>
+                <p class="team-college" style="margin-top: 8px;"><i class="fas fa-graduation-cap" style="margin-right: 6px; opacity: 0.7;"></i>KCG College of Technology</p>
+            </div>
+            <div class="clean-card">
+                <div class="team-avatar">T</div>
+                <h3>Tharun</h3>
+                <p class="team-info">AI & Data Science</p>
+                <p class="team-college" style="margin-top: 8px;"><i class="fas fa-graduation-cap" style="margin-right: 6px; opacity: 0.7;"></i>KCG College of Technology</p>
+            </div>
+            <div class="clean-card">
+                <div class="team-avatar">T</div>
+                <h3>Tharun Balaji</h3>
+                <p class="team-info">AI & Data Science</p>
+                <p class="team-college" style="margin-top: 8px;"><i class="fas fa-graduation-cap" style="margin-right: 6px; opacity: 0.7;"></i>KCG College of Technology</p>
+            </div>
+            <div class="clean-card">
+                <div class="team-avatar">N</div>
+                <h3>Narendran</h3>
+                <p class="team-info">AI & Data Science</p>
+                <p class="team-college" style="margin-top: 8px;"><i class="fas fa-graduation-cap" style="margin-right: 6px; opacity: 0.7;"></i>KCG College of Technology</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="section-title">
+            <h2>Get In Touch</h2>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email</h3>
+                    <p>contact@abcvetai.com</p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-github"></i>
+                    </div>
+                    <h3>GitHub</h3>
+                    <p>github.com/abcvetai</p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                    <h3>LinkedIn</h3>
+                    <p>linkedin.com/company/abcvetai</p>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="contact-form">
+                    <div class="form-control">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" placeholder="Your Name">
+                    </div>
+                    <div class="form-control">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Your Email">
+                    </div>
+                    <div class="form-control">
+                        <label for="message">Message</label>
+                        <textarea id="message" placeholder="Your Message"></textarea>
+                    </div>
+                    <button type="submit" class="btn primary-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <h2>ABC<span>Vet</span></h2>
+                    </div>
+                    <p>Advanced AI-powered livestock monitoring and milk safety platform ensuring food safety across the supply chain.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#app-download">Download App</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">API Reference</a></li>
+                        <li><a href="#">Support Center</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Stay Updated</h3>
+                    <p>Subscribe to our newsletter for updates and news.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit" class="btn primary-btn"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ABC Veterinary AI Platform. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
