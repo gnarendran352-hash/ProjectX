@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abc-app-1a48d.web.app/sitemap.xml
