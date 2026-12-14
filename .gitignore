@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build outputs / binaries
+*.apk
+app-release.apk
+
+# Firebase local cache and debug logs
+.firebase/
+firebase-debug.log
+firestore-debug.log
+
+# Logs
+*.log
+
+# Local environment files
+.env
+.env.local
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
