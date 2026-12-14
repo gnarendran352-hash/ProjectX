@@ -73,31 +73,6 @@ window.addEventListener('scroll', function() {
     }
 });
 
-// Testimonial Slider
-let slideIndex = 0;
-const testimonialSlides = document.querySelectorAll('.testimonial-slide');
-
-function showSlides() {
-    if (!testimonialSlides.length) return;
-    
-    for (let i = 0; i < testimonialSlides.length; i++) {
-        testimonialSlides[i].style.display = "none";
-    }
-    
-    slideIndex++;
-    if (slideIndex > testimonialSlides.length) {
-        slideIndex = 1;
-    }
-    
-    testimonialSlides[slideIndex - 1].style.display = "block";
-    setTimeout(showSlides, 5000); // Change slide every 5 seconds
-}
-
-// Initialize testimonial slider if present
-if (testimonialSlides.length) {
-    showSlides();
-}
-
 // Form validation for contact form
 const contactForm = document.getElementById('contact-form');
 
@@ -180,38 +155,54 @@ function isValidEmail(email) {
 
 // Counter animation for statistics
 const counters = document.querySelectorAll('.counter');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function animateCounter(counter) {
+    const target = Number(counter.getAttribute('data-target')) || 0;
+
+    if (prefersReducedMotion) {
+        counter.textContent = target.toLocaleString();
+        return;
+    }
+
+    const duration = 1600;
+    const start = performance.now();
+
+    function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        counter.textContent = Math.round(target * eased).toLocaleString();
+
+        if (progress < 1) {
+            requestAnimationFrame(tick);
+        } else {
+            counter.textContent = target.toLocaleString();
+        }
+    }
+
+    requestAnimationFrame(tick);
+}
 
 function startCounters() {
-    counters.forEach(counter => {
-        const target = +counter.getAttribute('data-target');
-        const count = +counter.innerText;
-        const increment = target / 100;
-        
-        if (count < target) {
-            counter.innerText = Math.ceil(count + increment);
-            setTimeout(() => startCounters(), 10);
-        } else {
-            counter.innerText = target;
-        }
-    });
+    counters.forEach(animateCounter);
 }
 
 // Start counters when they come into view
-const observerOptions = {
-    threshold: 0.7
-};
+const statisticsSection = document.querySelector('.statistics');
 
-const observer = new IntersectionObserver(function(entries) {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            startCounters();
-            observer.unobserve(entry.target);
-        }
-    });
-}, observerOptions);
+if (counters.length && ('IntersectionObserver' in window) && statisticsSection) {
+    const counterObserver = new IntersectionObserver(function(entries, obs) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                startCounters();
+                obs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.4 });
 
-if (counters.length && counters[0].closest('.statistics')) {
-    observer.observe(counters[0].closest('.statistics'));
+    counterObserver.observe(statisticsSection);
+} else if (counters.length) {
+    startCounters();
 }
 
 // Testimonial Slider
@@ -244,11 +235,12 @@ const mobileMenuToggle = document.getElementById('mobileMenuToggle');
 const navLinks = document.getElementById('navLinks');
 
 if (mobileMenuToggle && navLinks) {
-    mobileMenuToggle.addEventListener('click', function() {
+    const toggleMenu = function() {
         navLinks.classList.toggle('active');
         const isActive = navLinks.classList.contains('active');
         mobileMenuToggle.classList.toggle('active', isActive);
-        
+        mobileMenuToggle.setAttribute('aria-expanded', String(isActive));
+
         // Animate the spans
         const spans = mobileMenuToggle.querySelectorAll('span');
         if (isActive) {
@@ -259,6 +251,14 @@ if (mobileMenuToggle && navLinks) {
             spans[0].style.transform = 'none';
             spans[1].style.opacity = '1';
             spans[2].style.transform = 'none';
+        }
+    };
+
+    mobileMenuToggle.addEventListener('click', toggleMenu);
+    mobileMenuToggle.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleMenu();
         }
     });
 }
@@ -282,26 +282,35 @@ if (cookieConsent && acceptCookies) {
 // Dark mode toggle
 const darkModeToggle = document.createElement('div');
 darkModeToggle.className = 'dark-mode-toggle';
-darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+darkModeToggle.setAttribute('role', 'button');
+darkModeToggle.setAttribute('tabindex', '0');
+darkModeToggle.setAttribute('aria-label', 'Toggle dark mode');
+darkModeToggle.innerHTML = '<i class="fas fa-moon" aria-hidden="true"></i>';
 document.body.appendChild(darkModeToggle);
 
-darkModeToggle.addEventListener('click', () => {
-  document.body.classList.toggle('dark-mode');
-  
-  if (document.body.classList.contains('dark-mode')) {
-    darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-    localStorage.setItem('darkMode', 'enabled');
-  } else {
-    darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
-    localStorage.setItem('darkMode', 'disabled');
+function applyDarkMode(enabled) {
+  document.body.classList.toggle('dark-mode', enabled);
+  darkModeToggle.innerHTML = enabled
+    ? '<i class="fas fa-sun" aria-hidden="true"></i>'
+    : '<i class="fas fa-moon" aria-hidden="true"></i>';
+  darkModeToggle.setAttribute('aria-pressed', String(enabled));
+  localStorage.setItem('darkMode', enabled ? 'enabled' : 'disabled');
+}
+
+function toggleDarkMode() {
+  applyDarkMode(!document.body.classList.contains('dark-mode'));
+}
+
+darkModeToggle.addEventListener('click', toggleDarkMode);
+darkModeToggle.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    toggleDarkMode();
   }
 });
 
 // Check for saved user preference
-if (localStorage.getItem('darkMode') === 'enabled') {
-  document.body.classList.add('dark-mode');
-  darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-}
+applyDarkMode(localStorage.getItem('darkMode') === 'enabled');
 
 // FAQ Toggle Functionality
 const faqQuestions = document.querySelectorAll('.faq-question');
@@ -327,12 +336,16 @@ faqQuestions.forEach(question => {
 });
 
 // Scroll progress indicator
-window.onscroll = function() {
-  const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-  const scrolled = (winScroll / height) * 100;
-  document.getElementById("scrollProgress").style.width = scrolled + "%";
-};
+const scrollProgressBar = document.getElementById('scrollProgress');
+
+if (scrollProgressBar) {
+    window.addEventListener('scroll', function() {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+        scrollProgressBar.style.width = scrolled + '%';
+    }, { passive: true });
+}
 
 // Animation for architecture section
 document.addEventListener('DOMContentLoaded', function() {
