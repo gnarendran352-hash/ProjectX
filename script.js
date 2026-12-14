@@ -316,21 +316,34 @@ applyDarkMode(localStorage.getItem('darkMode') === 'enabled');
 const faqQuestions = document.querySelectorAll('.faq-question');
 
 faqQuestions.forEach(question => {
-    question.addEventListener('click', function() {
-        const faqItem = this.parentElement;
-        const faqAnswer = this.nextElementSibling;
+    const faqItem = question.parentElement;
+    const faqAnswer = question.nextElementSibling;
+
+    function toggleFaq() {
         const isOpen = faqItem.classList.contains('open');
-        
+
         // Close all open FAQ items
         document.querySelectorAll('.faq-item.open').forEach(openItem => {
             openItem.classList.remove('open');
-            openItem.querySelector('.faq-answer').style.maxHeight = null;
+            const answer = openItem.querySelector('.faq-answer');
+            if (answer) answer.style.maxHeight = null;
+            const questionEl = openItem.querySelector('.faq-question');
+            if (questionEl) questionEl.setAttribute('aria-expanded', 'false');
         });
-        
+
         // Toggle current FAQ item
         if (!isOpen) {
             faqItem.classList.add('open');
-            faqAnswer.style.maxHeight = faqAnswer.scrollHeight + 'px';
+            if (faqAnswer) faqAnswer.style.maxHeight = faqAnswer.scrollHeight + 'px';
+            question.setAttribute('aria-expanded', 'true');
+        }
+    }
+
+    question.addEventListener('click', toggleFaq);
+    question.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleFaq();
         }
     });
 });
