@@ -1188,49 +1188,6 @@ body.dark-mode {
   width: 0%;
 }
 
-/* Statistics Section */
-.statistics {
-  background: linear-gradient(135deg, var(--primary-color) 0%, #2c3e8f 100%);
-  color: var(--light-color);
-  padding: 80px 0;
-}
-
-.statistics .section-title h2 {
-  color: var(--light-color);
-}
-
-.statistics .section-title h2::after {
-  background-color: var(--light-color);
-}
-
-.statistics-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-around;
-  align-items: center;
-  padding: 30px 5%;
-}
-
-.statistic-item {
-  text-align: center;
-  padding: 20px;
-  width: 200px;
-}
-
-.statistic-item i {
-  font-size: 3rem;
-  margin-bottom: 15px;
-}
-
-.statistic-item h3 {
-  font-size: 2.5rem;
-  margin-bottom: 10px;
-}
-
-.statistic-item p {
-    font-size: 1.1rem;
-}
-
 /* Scroll Animations */
 .scroll-animate {
     opacity: 0;
@@ -1812,59 +1769,6 @@ footer {
 }
 
 .team-card .team-college {
-    color: var(--gray-600);
-    font-size: 0.9rem;
-}
-
-/* Testimonial Styles */
-.testimonial-card {
-    background: white;
-    border-radius: var(--radius);
-    padding: 30px;
-    box-shadow: var(--shadow);
-    position: relative;
-}
-
-.testimonial-card::before {
-    content: '"';
-    font-size: 5rem;
-    color: var(--secondary-color);
-    opacity: 0.2;
-    position: absolute;
-    top: 10px;
-    left: 20px;
-    font-family: serif;
-    line-height: 1;
-}
-
-.testimonial-text {
-    font-style: italic;
-    margin-bottom: 20px;
-    color: var(--gray-700);
-    line-height: 1.7;
-    position: relative;
-    z-index: 1;
-}
-
-.testimonial-author {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.testimonial-author img {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
-.testimonial-author h4 {
-    color: var(--gray-800);
-    margin-bottom: 3px;
-}
-
-.testimonial-author p {
     color: var(--gray-600);
     font-size: 0.9rem;
 }
