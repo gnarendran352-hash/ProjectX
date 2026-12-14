@@ -288,13 +288,19 @@ darkModeToggle.setAttribute('aria-label', 'Toggle dark mode');
 darkModeToggle.innerHTML = '<i class="fas fa-moon" aria-hidden="true"></i>';
 document.body.appendChild(darkModeToggle);
 
-function applyDarkMode(enabled) {
+function renderDarkMode(enabled) {
   document.body.classList.toggle('dark-mode', enabled);
   darkModeToggle.innerHTML = enabled
     ? '<i class="fas fa-sun" aria-hidden="true"></i>'
     : '<i class="fas fa-moon" aria-hidden="true"></i>';
   darkModeToggle.setAttribute('aria-pressed', String(enabled));
-  localStorage.setItem('darkMode', enabled ? 'enabled' : 'disabled');
+}
+
+function applyDarkMode(enabled, persist = true) {
+  renderDarkMode(enabled);
+  if (persist) {
+    localStorage.setItem('darkMode', enabled ? 'enabled' : 'disabled');
+  }
 }
 
 function toggleDarkMode() {
@@ -309,8 +315,22 @@ darkModeToggle.addEventListener('keydown', function(e) {
   }
 });
 
-// Check for saved user preference
-applyDarkMode(localStorage.getItem('darkMode') === 'enabled');
+// Follow a saved preference, otherwise honor the operating system theme
+const savedTheme = localStorage.getItem('darkMode');
+const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+applyDarkMode(
+  savedTheme ? savedTheme === 'enabled' : systemPrefersDark.matches,
+  savedTheme !== null
+);
+
+if (typeof systemPrefersDark.addEventListener === 'function') {
+  systemPrefersDark.addEventListener('change', function(e) {
+    if (localStorage.getItem('darkMode') === null) {
+      renderDarkMode(e.matches);
+    }
+  });
+}
 
 // FAQ Toggle Functionality
 const faqQuestions = document.querySelectorAll('.faq-question');
